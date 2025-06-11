@@ -1,0 +1,227 @@
+﻿@page
+@model BookRec.Pages.AuthenticationModel
+@{
+    ViewData["Title"] = "Авторизация";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookRec - Авторизация</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #fdf6e3;
+            --card-brown: #553322;
+            --card-green: #2d4134;
+            --card-purple: #382838;
+            --text-color: #2c1810;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--primary-bg);
+            position: relative;
+            min-height: 100vh;
+        }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: url('https://i.pinimg.com/736x/6b/70/ba/6b70ba7d2c5e042a9c27b36fe0c0435f.jpg');
+                opacity: 0.2;
+                z-index: -1;
+                pointer-events: none;
+            }
+
+        .header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+            background-color: var(--primary-bg);
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: #8b4513;
+            }
+
+        .main-title {
+            text-align: center;
+            padding: 1rem;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            font-style: italic;
+            background-color: var(--primary-bg);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 1rem 0;
+        }
+
+        .panels-container {
+            display: flex;
+            justify-content: center;
+            gap: 7rem;
+            margin: 0.8rem auto;
+        }
+
+        .login-panel {
+            flex: 1;
+            max-width: 400px;
+            margin: 1rem 0;
+            padding: 2rem;
+            background-color: var(--primary-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+            .login-panel input {
+                width: 100%;
+                padding: 0.75rem;
+                margin-bottom: 1rem;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                font-size: 1rem;
+            }
+
+            .login-panel button {
+                width: 100%;
+                padding: 0.75rem;
+                background-color: var(--card-brown);
+                color: white;
+                border: none;
+                border-radius: 5px;
+                font-size: 1rem;
+                cursor: pointer;
+            }
+
+                .login-panel button:hover {
+                    background-color: #8b4513;
+                }
+
+        .input-title {
+            font-size: 1.35rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .panel-wrapper {
+            flex: 1;
+            max-width: 600px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .panel-title {
+            text-align: center;
+            width: 710px;
+            padding: 1rem;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            font-style: italic;
+            font-weight: bold;
+            background-color: var(--primary-bg);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+        }
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a asp-page="/Index" class="logo">BookRec</a>
+    </header>
+
+    <div class="panels-container">
+        <div class="panel-wrapper">
+            <div class="panel-title">Авторизация</div>
+    <div class="login-panel">
+        <form method="post" asp-page-handler="Login">
+            <div class="input-title">Логин</div>
+            <input asp-for="LoginData.Username" placeholder="Логин" />
+            <div class="input-title">Пароль</div>
+            <input asp-for="LoginData.Password" type="password" placeholder="Пароль" />
+            <button type="submit">Авторизоваться</button>
+        </form>
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <p style="color: red; text-align: center; margin-top: 1rem;">@Model.ErrorMessage</p>
+        }
+    </div>
+        </div>
+
+
+        <div class="panel-wrapper">
+            <div class="panel-title">Регистрация</div>
+    <div class="login-panel">
+
+        <form method="post" asp-page-handler="Register">
+            <div class="input-title">Логин</div>
+            <input type="text" asp-for="RegisterData.Username" required>
+            <div class="input-title">Пароль</div>
+            <input type="password" asp-for="RegisterData.Password" required>
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+        @if (!string.IsNullOrEmpty(Model.RegisterErrorMessage))
+        {
+            <p style="color: red; text-align: center; margin-top: 1rem;">@Model.RegisterErrorMessage</p>
+        }
+        @if (!string.IsNullOrEmpty(Model.RegisterSuccessMessage))
+        {
+            <p style="color: green; text-align: center; margin-top: 1rem;">@Model.RegisterSuccessMessage</p>
+        }
+    </div>
+    </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>

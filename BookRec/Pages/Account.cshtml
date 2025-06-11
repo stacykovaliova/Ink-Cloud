@@ -1,0 +1,322 @@
+﻿@page
+@model BookRec.Pages.AccountModel
+@{
+    ViewData["Title"] = "Аккаунт";
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookRec - Аккаунт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #fdf6e3;
+            --card-brown: #553322;
+            --card-green: #2d4134;
+            --card-purple: #382838;
+            --text-color: #2c1810;
+            --box-bg: #fdf6e3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--primary-bg);
+            min-height: 100vh;
+            position: relative;
+        }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: url('https://i.pinimg.com/736x/6b/70/ba/6b70ba7d2c5e042a9c27b36fe0c0435f.jpg');
+                opacity: 0.2;
+                z-index: -1;
+                pointer-events: none;
+            }
+
+        .header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--primary-bg);
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: #8b4513;
+            }
+
+        .main-title {
+            text-align: center;
+            padding: 1rem;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            font-style: italic;
+            background-color: var(--primary-bg);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 1rem 0;
+        }
+
+        .account-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .credentials-container {
+            display: flex;
+            justify-content: center;
+            gap: 6rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .credential-box {
+            background-color: var(--box-bg);
+            border-radius: 15px;
+            padding: 0;
+            width: 300px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden; 
+        }
+
+        .login-box {
+            border: 2px solid var(--card-green);
+        }
+
+        .password-box {
+            border: 2px solid var(--card-purple);
+        }
+
+        .credential-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .credential-title {
+            color: white;
+            padding: 1rem;
+            margin: 0;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            width: 100%;
+        }
+
+        .login-box .credential-title {
+            background-color: var(--card-green);
+        }
+
+        .password-box .credential-title {
+            background-color: var(--card-purple);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .save-button {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .login-box .save-button {
+            background-color: var(--card-green);
+        }
+
+        .password-box .save-button {
+            background-color: var(--card-purple);
+        }
+
+        .logout-button {
+            background-color: var(--card-brown);
+            width: 300px;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .save-button:hover {
+            opacity: 0.9;
+        }
+
+        .preferences-box {
+            background-color: var(--box-bg);
+            border: 2px solid var(--card-brown);
+            border-radius: 15px;
+            padding: 0;
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+
+        .preferences-title {
+            background-color: var(--card-brown);
+            color: white;
+            padding: 1rem;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .preferences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .preference-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-color);
+        }
+
+            .preference-item::before {
+                content: '•';
+                color: var(--card-brown);
+                font-size: 1.5rem;
+            }
+
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            margin-left: -125px;
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 40px;
+            font-size: 17px;
+            opacity: 0;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+            .toast.show {
+                visibility: visible;
+                opacity: 1;
+            }
+    </style>
+</head>
+<body>
+        <header class="header">
+            <a asp-page="/Index" class="logo">BookRec</a>
+            <nav class="nav-links">
+                <a asp-page="/Search" class="nav-link">Подобрать книгу</a>
+                <a asp-page="/Account" class="nav-link">Аккаунт</a>
+            </nav>
+        </header>
+
+        <h1 class="main-title">Добро пожаловать, @Model.Username!</h1>
+
+        <form method="post" asp-page-handler="Logout" style="text-align: center; margin-top: 2rem;">
+            <button type="submit" class="logout-button">Выйти из аккаунта</button>
+        </form>
+
+        <form method="post">
+        <div class="account-container">
+            <div class="credentials-container">
+                <div class="credential-box login-box">
+                    <h2 class="credential-title">Новый логин</h2>
+                    <div style="padding: 1.5rem;">
+                        <input type="text" class="input-field">
+                        <button class="save-button">Сохранить</button>
+                    </div>
+                </div>
+
+                <div class="credential-box password-box">
+                    <h2 class="credential-title">Новый пароль</h2>
+                    <div style="padding: 1.5rem;">
+                        <input type="password" class="input-field">
+                        <button class="save-button">Сохранить</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preferences-box">
+                <h2 class="preferences-title">Ваши предпочтения</h2>
+                <div class="preferences-grid">
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div id="toast" class="toast">@Model.Message</div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const elements = document.querySelectorAll('.credential-box, .preferences-box');
+                elements.forEach((element, index) => {
+                    element.style.opacity = '0';
+                    element.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+            const toast = document.getElementById("toast");
+            if (toast && toast.textContent.trim() !== "") {
+                toast.classList.add("show");
+                setTimeout(() => {
+                    toast.classList.remove("show");
+                }, 3000);
+            }
+            });
+        </script>
+    </body>
+</html>

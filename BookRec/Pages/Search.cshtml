@@ -1,0 +1,288 @@
+﻿@page
+@model BookRec.Pages.SearchModel
+@{
+    ViewData["Title"] = "Поиск";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookRec - Подбор книг</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+
+    <style>
+        :root {
+            --primary-bg: #fdf6e3;
+            --card-brown: #553322;
+            --card-green: #2d4134;
+            --card-purple: #382838;
+            --text-color: #2c1810;
+            --box-bg: #fdf6e3;
+            --border-color: #8b4513;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--primary-bg);
+            min-height: 100vh;
+            position: relative;
+        }
+
+            /* Текстура фона с книжными полками */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: url('https://i.pinimg.com/736x/6b/70/ba/6b70ba7d2c5e042a9c27b36fe0c0435f.jpg');
+                opacity: 0.2;
+                z-index: -1;
+                pointer-events: none;
+            }
+
+        .header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--primary-bg);
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: #8b4513;
+            }
+
+        .main-title {
+            text-align: center;
+            padding: 1rem;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            font-style: italic;
+            background-color: var(--primary-bg);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 1rem 0;
+        }
+
+        .preferences-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .preference-box {
+            background-color: var(--box-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .preference-box:nth-child(3n+1) {
+                border: 2px solid var(--card-brown);
+            }
+
+            .preference-box:nth-child(3n+2) {
+                border: 2px solid var(--card-green);
+            }
+
+            .preference-box:nth-child(3n+3) {
+                border: 2px solid var(--card-purple);
+            }
+
+            .preference-box:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            }
+
+        .preference-title {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .select2-container--default .select2-selection--multiple {
+            border: 2px solid var(--border-color) !important;
+            border-radius: 4px !important;
+            padding: 0.5rem !important;
+            background-color: var(--box-bg) !important;
+        }
+
+            .select2-container--default .select2-selection--multiple .select2-selection__choice {
+                background-color: var(--border-color) !important;
+                border: 1px solid var(--border-color) !important;
+                color: white !important;
+            }
+
+            .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+                color: var(--text-color) !important;
+            }
+
+        .select2-container--default .select2-results__option--highlighted {
+            background-color: var(--border-color) !important;
+            color: white !important;
+        }
+
+        .select2-container--default .select2-results__option--selected {
+            background-color: var(--border-color) !important;
+            color: white !important;
+        }
+
+        .select2-container--default .select2-dropdown {
+            border: 2px solid var(--border-color) !important;
+            background-color: var(--box-bg) !important;
+        }
+
+        .select2-container--default .select2-search--inline .select2-search__field {
+            color: var(--text-color) !important;
+        }
+
+        .btn-submit {
+            display: block;
+            margin: 2rem auto;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            color: white;
+            background-color: var(--card-brown);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+            .btn-submit:hover {
+                background-color: #8b4513;
+            }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a asp-page="/Index" class="logo">BookRec</a>
+        <nav class="nav-links">
+            <a asp-page="/Search" class="nav-link">Подобрать книгу</a>
+            <a asp-page="/Account" class="nav-link">Аккаунт</a>
+        </nav>
+    </header>
+
+    <h1 class="main-title">Давайте определим ваш книжный вкус</h1>
+
+    <form method="post" asp-page-handler="SearchBooks">
+        <div class="preferences-container">
+            <div class="preference-box">
+                <h2 class="preference-title">Автор</h2>
+                <select class="preference-select" name="Authors" multiple="multiple">
+                    @foreach (var author in Model.BookPreferences.Author)
+                    {
+                        <option value="@author">@author</option>
+                    }
+                </select>
+            </div>
+
+            <div class="preference-box">
+                <h2 class="preference-title">Жанр</h2>
+                <select class="preference-select" name="Genres" multiple="multiple">
+                    @foreach (var genre in Model.BookPreferences.Genre)
+                    {
+                        <option value="@genre">@genre</option>
+                    }
+                </select>
+            </div>
+
+            <div class="preference-box">
+                <h2 class="preference-title">Год написания</h2>
+                <select class="preference-select" name="Years" multiple="multiple">
+                    @foreach (var year in Model.BookPreferences.Year)
+                    {
+                        <option value="@year">@year</option>
+                    }
+                </select>
+            </div>
+
+            <div class="preference-box">
+                <h2 class="preference-title">Оценка</h2>
+                <select class="preference-select" name="Ratings" multiple="multiple">
+                    @foreach (var rating in Model.BookPreferences.Rating)
+                    {
+                        <option value="@rating">@rating звезд</option>
+                    }
+                </select>
+            </div>
+
+            <div class="preference-box">
+                <h2 class="preference-title">Количество страниц</h2>
+                <select class="preference-select" name="PageCounts" multiple="multiple">
+                    @foreach (var pages in Model.BookPreferences.Page_Count)
+                    {
+                        <option value="@pages">@pages страниц</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Подобрать книги</button>
+    </form>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('.preference-select').select2({
+                placeholder: "Выберите...",
+                width: '100%'
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const boxes = document.querySelectorAll('.preference-box');
+            boxes.forEach((box, index) => {
+                box.style.opacity = '0';
+                box.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    box.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    box.style.opacity = '1';
+                    box.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+    </script>
+</body>
+</html>

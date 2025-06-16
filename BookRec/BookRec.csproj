@@ -7,6 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="wwwroot\library.jfif" />
+    <None Include="wwwroot\popular.jfif" />
+    <None Include="wwwroot\recomended.jfif" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="MySql.EntityFrameworkCore" Version="9.0.0" />
   </ItemGroup>
 

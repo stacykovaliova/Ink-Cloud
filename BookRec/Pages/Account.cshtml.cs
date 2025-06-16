@@ -28,6 +28,9 @@ namespace BookRec.Pages
         public string Username { get; set; }
         public string Message { get; set; }
 
+        public List<UserPreference> Preferences { get; set; }
+        public List<Book> RecommendedBooks { get; set; }
+
         public async Task<IActionResult> OnGetAsync(string message)
         {
             Username = HttpContext.Session.GetString("Username");
@@ -41,6 +44,23 @@ namespace BookRec.Pages
             {
                 Message = "Успешный вход";
             }
+
+            Username = HttpContext.Session.GetString("Username");
+
+            if (string.IsNullOrEmpty(Username)) return RedirectToPage("/Authentication");
+
+            var account = await _context.Accounts.FirstOrDefaultAsync(a => a.Username == Username);
+            if (account == null) return RedirectToPage("/Authentication");
+
+            Preferences = await _context.Preferences.Where(p => p.AccountId == account.Id).ToListAsync();
+            RecommendedBooks = await _context.RecommendedBooks
+                .Where(r => r.AccountId == account.Id)
+                .Include(r => r.Book)
+                .Select(r => r.Book)
+                .ToListAsync();
+
+            if (message == "saved")
+                Message = "Рекомендации сохранены в аккаунт!";
 
             return Page();
         }
@@ -56,7 +76,7 @@ namespace BookRec.Pages
                 user.Username = NewLogin;
                 await _context.SaveChangesAsync();
 
-                HttpContext.Session.SetString("Username", NewLogin); // обновляем сессию
+                HttpContext.Session.SetString("Username", NewLogin); 
                 Message = "Логин успешно изменён!";
             }
 
@@ -84,8 +104,10 @@ namespace BookRec.Pages
 
         public IActionResult OnPostLogout()
         {
-            HttpContext.Session.Clear(); // очищаем сессию
+            HttpContext.Session.Clear(); 
             return RedirectToPage("/Authentication");
         }
+
+
     }
 }

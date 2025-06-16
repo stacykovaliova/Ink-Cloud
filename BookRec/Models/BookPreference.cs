@@ -7,5 +7,6 @@
         public List<int> Year { get; set; }
         public List<int> Rating { get; set; }
         public List<int> Page_Count { get; set; }
+        public List<string> Country { get; set; }
     }
 }

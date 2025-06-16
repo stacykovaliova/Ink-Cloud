@@ -17,6 +17,12 @@
             --card-bg: #fdf6e3;
             --text-color: #2c1810;
             --shadow-color: rgba(139, 69, 19, 0.2);
+            --card-brown: #553322;
+            --card-green: #2d4134;
+            --card-purple: #382838;
+            --text-color: #2c1810;
+            --box-bg: #fdf6e3;
+            --border-color: #8b4513;
         }
 
         * {
@@ -152,6 +158,23 @@
             padding: 0;
         }
 
+        .btn-submit {
+            display: block;
+            margin: 2rem auto;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            color: white;
+            background-color: var(--card-brown);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+            .btn-submit:hover {
+                background-color: #8b4513;
+            }
+
     </style>
 </head>
 <body>
@@ -185,10 +208,20 @@
         }
     </div>
 
+    <form method="post" asp-page-handler="SaveRecommendations">
+        <input type="hidden" name="Authors" value="@Request.Query["authors"]" />
+        <input type="hidden" name="Genres" value="@Request.Query["genres"]" />
+        <input type="hidden" name="Countries" value="@Request.Query["countries"]" />
+        <input type="hidden" name="Years" value="@Request.Query["years"]" />
+        <input type="hidden" name="Ratings" value="@Request.Query["ratings"]" />
+        <input type="hidden" name="PageCounts" value="@Request.Query["pageCounts"]" />
+
+        <button type="submit" class="btn-submit">Сохранить в аккаунт</button>
+    </form>
+
 
 
     <script>
-        // Анимация появления элементов
         document.addEventListener('DOMContentLoaded', () => {
             const elements = document.querySelectorAll('.book-image-section, .book-info');
             elements.forEach((element, index) => {

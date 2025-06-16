@@ -168,9 +168,11 @@
             <p class="book-description">
 
                 <strong>Описание:</strong> @Model.Book.Description<br>
+                <strong>Страна:</strong> @Model.Book.Country<br>
                 <strong>Год издания:</strong> @Model.Book.Year<br>
                 <strong>Количество страниц:</strong> @Model.Book.Page_Count<br>
                 <strong>Жанр:</strong> @Model.Book.Genre<br>
+
             </p>
         </div>
     </div>
@@ -179,7 +181,6 @@
 
 
     <script>
-        // Анимация появления элементов
         document.addEventListener('DOMContentLoaded', () => {
             const elements = document.querySelectorAll('.book-image-section, .book-info');
             elements.forEach((element, index) => {

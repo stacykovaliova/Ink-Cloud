@@ -27,18 +27,20 @@ namespace BookRec.Pages
                 Author = await _context.Books.Select(b => b.Author).Distinct().ToListAsync(),
                 Genre = await _context.Books.Select(b => b.Genre).Distinct().ToListAsync(),
                 Year = await _context.Books.Select(b => b.Year).Distinct().ToListAsync(),
+                Country = await _context.Books.Select(b => b.Country).Distinct().ToListAsync(),
                 Rating = new List<int> { 1, 2, 3, 4, 5 },
                 Page_Count = new List<int> { 100, 200, 300, 400, 500 }
             };
         }
 
-        public async Task<IActionResult> OnPostSearchBooksAsync(List<string> Authors, List<string> Genres, List<int> Years, List<double> Ratings, List<int> PageCounts)
+        public async Task<IActionResult> OnPostSearchBooksAsync(List<string> Authors, List<string> Genres, List<int> Years, List<string> Countries, List<double> Ratings, List<int> PageCounts)
         {
             return RedirectToPage("SearchResults", new
             {
                 authors = string.Join(",", Authors ?? new()),
                 genres = string.Join(",", Genres ?? new()),
                 years = string.Join(",", Years ?? new()),
+                countries = string.Join(",", Countries ?? new()),
                 ratings = string.Join(",", Ratings ?? new()),
                 pageCounts = string.Join(",", PageCounts ?? new())
             });

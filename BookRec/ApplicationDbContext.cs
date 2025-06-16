@@ -12,5 +12,9 @@ namespace BookReс.Data
 
         public DbSet<Book> Books { get; set; }
         public DbSet<Account> Accounts { get; set; }
+        public DbSet<UserPreference> Preferences { get; set; }
+        public DbSet<RecommendedBook> RecommendedBooks { get; set; }
+        public DbSet<FavoriteBook> Favorite_Books { get; set; }
+
     }
 }

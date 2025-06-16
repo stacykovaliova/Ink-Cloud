@@ -31,6 +31,9 @@
             background-color: var(--primary-bg);
             position: relative;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 80px;
         }
 
         body::before {
@@ -149,6 +152,13 @@
             margin-bottom: 1rem;
         }
 
+            .card-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 10px;
+            }
+
         .brown-card {
             background-color: var(--card-brown);
         }
@@ -175,6 +185,34 @@
             color: inherit; 
         }
 
+        .footer {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            padding: 1rem 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+        }
+
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .main-content {
+            flex-grow: 1; 
+        }
+
     </style>
 </head>
 <body>
@@ -186,22 +224,30 @@
         </nav>
     </header>
 
-    <h1 class="main-title">Рекомендации книг на любой вкус</h1>
+    <main class="main-content">
+        <h1 class="main-title">Рекомендации книг на любой вкус</h1>
+        <div class="cards-container">
+            <a asp-page="/NewBooks" class="card brown-card">
+                <div class="card-image"><img src="/library.jfif" alt="Библиотека" /></div>
+                <h2 class="card-title">Библиотека</h2>
+            </a>
+            <a asp-page="/RecomendedBooks" class="card green-card">
+                <div class="card-image"><img src="/recomended.jfif" alt="Рекомендуем" /></div>
+                <h2 class="card-title">Рекомендуем</h2>
+            </a>
+            <a asp-page="/PopularBooks" class="card purple-card">
+                <div class="card-image"><img src="/popular.jfif" alt="Популярное" /></div>
+                <h2 class="card-title">Популярное</h2>
+            </a>
+        </div>
+    </main>
 
-    <div class="cards-container">
-        <a asp-page="/NewBooks" class="card brown-card">
-            <div class="card-image"></div>
-            <h2 class="card-title">Новинки</h2>
-        </a>
-        <a asp-page="/Authentication" class="card green-card">
-            <div class="card-image"></div>
-            <h2 class="card-title">Рекомендуем</h2>
-        </a>
-        <a asp-page="/Popular" class="card purple-card">
-            <div class="card-image"></div>
-            <h2 class="card-title">Популярное</h2>
-        </a>
-    </div>
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 BookRec</p>
+        </div>
+    </footer>
+
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {

@@ -20,7 +20,6 @@ namespace BookRec
 
         public async Task OnGetAsync()
         {
-            // Загружаем данные из таблицы books
             Books = await _context.Books.ToListAsync();
         }
     }

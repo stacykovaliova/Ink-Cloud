@@ -7,6 +7,7 @@
         public List<int> Years { get; set; } = new List<int>();
         public List<double> Ratings { get; set; } = new List<double>();
         public List<int> PageCounts { get; set; } = new List<int>();
+        public List<string> Countries { get; set; } = new List<string>();
     }
 }
  

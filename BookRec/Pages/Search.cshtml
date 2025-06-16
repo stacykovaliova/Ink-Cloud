@@ -38,7 +38,6 @@
             position: relative;
         }
 
-            /* Текстура фона с книжными полками */
             body::before {
                 content: '';
                 position: fixed;
@@ -230,6 +229,16 @@
                     @foreach (var year in Model.BookPreferences.Year)
                     {
                         <option value="@year">@year</option>
+                    }
+                </select>
+            </div>
+
+            <div class="preference-box">
+                <h2 class="preference-title">Страна</h2>
+                <select class="preference-select" name="Country" multiple="multiple">
+                    @foreach (var country in Model.BookPreferences.Country)
+                    {
+                        <option value="@country">@country</option>
                     }
                 </select>
             </div>

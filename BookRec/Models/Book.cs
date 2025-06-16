@@ -1,4 +1,6 @@
-﻿namespace BookRec.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace BookRec.Models
 {
     public class Book
     {
@@ -11,5 +13,6 @@
         public string Cover_Image { get; set; }
         public double Rating { get; set; }
         public string Genre { get; set; }
+        public string Country { get; set; }
     }
 }

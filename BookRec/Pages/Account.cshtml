@@ -289,9 +289,29 @@
 
             <div class="preferences-box">
                 <h2 class="preferences-title">Ваши предпочтения</h2>
-                <div class="preferences-grid">
-                </div>
+
+                @if (Model.Preferences != null && Model.Preferences.Any())
+                {
+                    <div class="preferences-grid">
+                        @foreach (var pref in Model.Preferences)
+                        {
+                            <div class="preference-card" style="border: 1px solid #ccc; padding: 1rem; margin-bottom: 1rem; border-radius: 10px; background-color: #f9f9f9;">
+                                <p><strong>Авторы:</strong> @pref.Authors</p>
+                                <p><strong>Жанры:</strong> @pref.Genre</p>
+                                <p><strong>Страна:</strong> @pref.Country</p>
+                                <p><strong>Годы:</strong> @pref.YearFrom - @pref.YearTo</p>
+                                <p><strong>Страницы:</strong> @pref.MinPageCount - @pref.MaxPageCount</p>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p style="padding: 1rem;">Нет сохранённых предпочтений.</p>
+                }
             </div>
+
+
         </div>
     </form>
 

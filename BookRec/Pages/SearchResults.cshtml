@@ -163,6 +163,7 @@
             margin: 2rem auto;
             padding: 1rem 2rem;
             font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
             color: white;
             background-color: var(--card-brown);
             border: none;
@@ -207,6 +208,23 @@
             <p class="no-results-message">По вашему запросу ничего не найдено.</p>
         }
     </div>
+
+    @* @if (Model.FoundBooks != null && Model.FoundBooks.Any()) *@
+    @* { *@
+    @*     <h2 class="main-title">Рекомендовано на основе теста</h2> *@
+    @*     <div class="books-grid"> *@
+    @*         @foreach (var book in Model.FoundBooks) *@
+    @*         { *@
+    @*             <a asp-page="/InfoBook" asp-route-id="@book.Id" class="book-card"> *@
+    @*                 <img src="@book.Cover_Image" alt="Book Cover" class="book-image"> *@
+    @*                 <div class="book-info"> *@
+    @*                     <div class="book-title">@book.Title</div> *@
+    @*                     <div class="book-author">@book.Author</div> *@
+    @*                 </div> *@
+    @*             </a> *@
+    @*         } *@
+    @*     </div> *@
+    @* } *@
 
     <form method="post" asp-page-handler="SaveRecommendations">
         <input type="hidden" name="Authors" value="@Request.Query["authors"]" />

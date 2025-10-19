@@ -170,6 +170,8 @@
 
         .select2-container--default .select2-search--inline .select2-search__field {
             color: var(--text-color) !important;
+            font-family: 'Playfair Display', serif;
+            height: 21px;
         }
 
         .btn-submit {
@@ -177,6 +179,7 @@
             margin: 2rem auto;
             padding: 1rem 2rem;
             font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
             color: white;
             background-color: var(--card-brown);
             border: none;
@@ -188,6 +191,27 @@
             .btn-submit:hover {
                 background-color: #8b4513;
             }
+
+        .tab-button {
+            background-color: var(--card-brown);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            margin: 0.5rem;
+            font-size: 1rem;
+            font-family: 'Playfair Display', serif;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+            .tab-button:hover {
+                background-color: #8b4513;
+            }
+
+        #quiz-tab .preference-box {
+            margin-bottom: 1.5rem;
+        }
     </style>
 </head>
 <body>
@@ -201,6 +225,12 @@
 
     <h1 class="main-title">Давайте определим ваш книжный вкус</h1>
 
+    <div style="text-align: center; margin-top: 1rem;">
+        <button type="button" class="tab-button" onclick="showTab('filters')">Фильтры</button>
+        <button type="button" class="tab-button" onclick="showTab('quiz')">Тест</button>
+    </div>
+
+    <div id="filters-tab">
     <form method="post" asp-page-handler="SearchBooks">
         <div class="preferences-container">
             <div class="preference-box">
@@ -266,6 +296,101 @@
 
         <button type="submit" class="btn-submit">Подобрать книги</button>
     </form>
+    </div>
+
+    <div id="quiz-tab" style="display:none; padding: 2rem; max-width: 800px; margin: 0 auto;">
+        <form method="post" asp-page-handler="TakeQuiz">
+            <div class="preference-box">
+                <p class="preference-title">1. Какой твой любимый цвет?</p>
+                <label><input type="radio" name="Q1" value="A" required /> Голубой</label><br />
+                <label><input type="radio" name="Q1" value="B" /> Чёрный</label><br />
+                <label><input type="radio" name="Q1" value="C" /> Зелёный</label><br />
+                <label><input type="radio" name="Q1" value="D" /> Красный</label><br />
+                <label><input type="radio" name="Q1" value="E" /> Бежевый</label>
+            </div>
+
+            <div class="preference-box">
+                <p class="preference-title">2. Какую погоду ты предпочитаешь?</p>
+                <label><input type="radio" name="Q2" value="A" required /> Солнечно и тепло</label><br />
+                <label><input type="radio" name="Q2" value="B" /> Пасмурно и дождливо</label><br />
+                <label><input type="radio" name="Q2" value="C" /> Снежно</label><br />
+                <label><input type="radio" name="Q2" value="D" /> Туман и ветер</label><br />
+                <label><input type="radio" name="Q2" value="E" /> Лёгкий бриз у моря</label>
+            </div>
+
+            <div class="preference-box">
+                <p class="preference-title">3. Любимое время года:</p>
+                <label><input type="radio" name="Q3" value="A" required /> Весна</label><br />
+                <label><input type="radio" name="Q3" value="B" /> Зима</label><br />
+                <label><input type="radio" name="Q3" value="C" /> Осень</label><br />
+                <label><input type="radio" name="Q3" value="D" /> Лето</label>
+            </div>
+
+            <div class="preference-box">
+                <p class="preference-title">4. Что ты выберешь на обед?</p>
+                <label><input type="radio" name="Q4" value="A" required /> Бургер</label><br />
+                <label><input type="radio" name="Q4" value="B" /> Паста</label><br />
+                <label><input type="radio" name="Q4" value="C" /> Салат</label><br />
+                <label><input type="radio" name="Q4" value="D" /> Суши</label><br />
+                <label><input type="radio" name="Q4" value="E" /> Домашний суп</label>
+            </div>
+
+            <div class="preference-box">
+                <p class="preference-title">5. Любимый напиток:</p>
+                <label><input type="radio" name="Q5" value="A" required /> Кофе</label><br />
+                <label><input type="radio" name="Q5" value="B" /> Чай</label><br />
+                <label><input type="radio" name="Q5" value="C" /> Лимонад</label><br />
+                <label><input type="radio" name="Q5" value="D" /> Какао</label><br />
+                <label><input type="radio" name="Q5" value="E" /> Вода</label>
+            </div>
+
+            <div class="preference-box">
+                <p class="preference-title">6. Какое хобби тебе ближе?</p>
+                <label><input type="radio" name="Q6" value="A" required /> Чтение</label><br />
+                <label><input type="radio" name="Q6" value="B" /> Путешествия</label><br />
+                <label><input type="radio" name="Q6" value="C" /> Искусство</label><br />
+                <label><input type="radio" name="Q6" value="D" /> Игры</label><br />
+                <label><input type="radio" name="Q6" value="E" /> Рукоделие</label>
+            </div>
+
+            <div class="preference-box">
+                <p class="preference-title">7. Ты больше интроверт или экстраверт?</p>
+                <label><input type="radio" name="Q7" value="A" required /> Интроверт</label><br />
+                <label><input type="radio" name="Q7" value="B" /> Экстраверт</label><br />
+                <label><input type="radio" name="Q7" value="C" /> Зависит от ситуации</label>
+            </div>
+
+            <div class="preference-box">
+                <p class="preference-title">8. Какую атмосферу ты ищешь в книге?</p>
+                <label><input type="radio" name="Q8" value="A" required /> Теплую и уютную</label><br />
+                <label><input type="radio" name="Q8" value="B" /> Мрачную и напряжённую</label><br />
+                <label><input type="radio" name="Q8" value="C" /> Романтичную</label><br />
+                <label><input type="radio" name="Q8" value="D" /> Волшебную</label><br />
+                <label><input type="radio" name="Q8" value="E" /> Забавную и лёгкую</label>
+            </div>
+
+            <div class="preference-box">
+                <p class="preference-title">9. Какой жанр ты чаще читаешь?</p>
+                <label><input type="radio" name="Q9" value="A" required /> Фэнтези</label><br />
+                <label><input type="radio" name="Q9" value="B" /> Детектив</label><br />
+                <label><input type="radio" name="Q9" value="C" /> Роман</label><br />
+                <label><input type="radio" name="Q9" value="D" /> Приключения</label><br />
+                <label><input type="radio" name="Q9" value="E" /> Драма</label>
+            </div>
+
+            <div class="preference-box">
+                <p class="preference-title">10. Какой стиль написания ты предпочитаешь?</p>
+                <label><input type="radio" name="Q10" value="A" required /> Лёгкий, разговорный</label><br />
+                <label><input type="radio" name="Q10" value="B" /> Поэтичный, образный</label><br />
+                <label><input type="radio" name="Q10" value="C" /> Простой и прямой</label><br />
+                <label><input type="radio" name="Q10" value="D" /> Богатый деталями</label><br />
+                <label><input type="radio" name="Q10" value="E" /> Ироничный</label>
+            </div>
+
+            <button type="submit" class="btn-submit">Получить рекомендации</button>
+        </form>
+    </div>
+
 
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -278,6 +403,11 @@
                 width: '100%'
             });
         });
+
+        function showTab(tab) {
+            document.getElementById('filters-tab').style.display = (tab === 'filters') ? 'block' : 'none';
+            document.getElementById('quiz-tab').style.display = (tab === 'quiz') ? 'block' : 'none';
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
             const boxes = document.querySelectorAll('.preference-box');

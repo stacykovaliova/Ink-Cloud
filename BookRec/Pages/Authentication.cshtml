@@ -113,6 +113,7 @@
                 border: 1px solid #ccc;
                 border-radius: 5px;
                 font-size: 1rem;
+                font-family: 'Playfair Display', serif;
             }
 
             .login-panel button {
@@ -124,6 +125,7 @@
                 border-radius: 5px;
                 font-size: 1rem;
                 cursor: pointer;
+                font-family: 'Playfair Display', serif;
             }
 
                 .login-panel button:hover {
@@ -192,9 +194,9 @@
 
         <form method="post" asp-page-handler="Register">
             <div class="input-title">Логин</div>
-            <input type="text" asp-for="RegisterData.Username" required>
+                    <input type="text" asp-for="RegisterData.Username" placeholder="Логин" required>
             <div class="input-title">Пароль</div>
-            <input type="password" asp-for="RegisterData.Password" required>
+                    <input type="password" asp-for="RegisterData.Password" placeholder="Пароль" required>
             <button type="submit">Зарегистрироваться</button>
         </form>
         @if (!string.IsNullOrEmpty(Model.RegisterErrorMessage))

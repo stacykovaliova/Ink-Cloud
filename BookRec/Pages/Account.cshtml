@@ -250,6 +250,18 @@
                 visibility: visible;
                 opacity: 1;
             }
+
+        .change-button {
+            width: 200px;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            background-color: var(--card-brown);
+            font-family: 'Playfair Display', serif;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
     </style>
 </head>
 <body>
@@ -267,13 +279,13 @@
             <button type="submit" class="logout-button">Выйти из аккаунта</button>
         </form>
 
-        <form method="post">
+    <form method="post" asp-page-handler="Logout">
         <div class="account-container">
             <div class="credentials-container">
                 <div class="credential-box login-box">
                     <h2 class="credential-title">Новый логин</h2>
                     <div style="padding: 1.5rem;">
-                        <input type="text" class="input-field">
+                        <input type="text" class="input-field" placeholder="Новый логин">
                         <button class="save-button">Сохранить</button>
                     </div>
                 </div>
@@ -281,7 +293,7 @@
                 <div class="credential-box password-box">
                     <h2 class="credential-title">Новый пароль</h2>
                     <div style="padding: 1.5rem;">
-                        <input type="password" class="input-field">
+                        <input type="password" class="input-field" placeholder="Новый пароль">
                         <button class="save-button">Сохранить</button>
                     </div>
                 </div>
@@ -304,6 +316,10 @@
                             </div>
                         }
                     </div>
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <button class="change-button">Изменить</button>
+                    </div>
+
                 }
                 else
                 {

@@ -45,10 +45,6 @@ namespace BookRec.Pages
                 Message = "Успешный вход";
             }
 
-            Username = HttpContext.Session.GetString("Username");
-
-            if (string.IsNullOrEmpty(Username)) return RedirectToPage("/Authentication");
-
             var account = await _context.Accounts.FirstOrDefaultAsync(a => a.Username == Username);
             if (account == null) return RedirectToPage("/Authentication");
 

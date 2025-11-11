@@ -8,193 +8,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookRec - Аккаунт</title>
+    <title>Ink Cloud - Аккаунт</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link type="text/css" href="~/css/site.css" rel="stylesheet" />
     <style>
-        :root {
-            --primary-bg: #fdf6e3;
-            --card-brown: #553322;
-            --card-green: #2d4134;
-            --card-purple: #382838;
-            --text-color: #2c1810;
-            --box-bg: #fdf6e3;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Playfair Display', serif;
-            background-color: var(--primary-bg);
-            min-height: 100vh;
-            position: relative;
-        }
-
-            body::before {
-                content: '';
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: url('https://i.pinimg.com/736x/6b/70/ba/6b70ba7d2c5e042a9c27b36fe0c0435f.jpg');
-                opacity: 0.2;
-                z-index: -1;
-                pointer-events: none;
-            }
-
-        .header {
-            padding: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: var(--primary-bg);
-            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
-        }
-
-        .logo {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--text-color);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-link {
-            color: var(--text-color);
-            text-decoration: none;
-            font-size: 1.2rem;
-            transition: color 0.3s ease;
-        }
-
-            .nav-link:hover {
-                color: #8b4513;
-            }
-
-        .main-title {
-            text-align: center;
-            padding: 1rem;
-            font-size: 1.5rem;
-            color: var(--text-color);
-            font-style: italic;
-            background-color: var(--primary-bg);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            margin: 1rem 0;
-        }
-
-        .account-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        .credentials-container {
-            display: flex;
-            justify-content: center;
-            gap: 6rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .credential-box {
-            background-color: var(--box-bg);
-            border-radius: 15px;
-            padding: 0;
-            width: 300px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            overflow: hidden; 
-        }
-
-        .login-box {
-            border: 2px solid var(--card-green);
-        }
-
-        .password-box {
-            border: 2px solid var(--card-purple);
-        }
-
-        .credential-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .credential-title {
-            color: white;
-            padding: 1rem;
-            margin: 0;
-            border-top-left-radius: 8px;
-            border-top-right-radius: 8px;
-            text-align: center;
-            font-size: 1.2rem;
-            width: 100%;
-        }
-
-        .login-box .credential-title {
-            background-color: var(--card-green);
-        }
-
-        .password-box .credential-title {
-            background-color: var(--card-purple);
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 0.8rem;
-            margin-bottom: 1rem;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-family: 'Playfair Display', serif;
-        }
-
-        .save-button {
-            width: 100%;
-            padding: 0.8rem;
-            border: none;
-            border-radius: 8px;
-            color: white;
-            font-family: 'Playfair Display', serif;
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-        }
-
-        .login-box .save-button {
-            background-color: var(--card-green);
-        }
-
-        .password-box .save-button {
-            background-color: var(--card-purple);
-        }
-
-        .logout-button {
-            background-color: var(--card-brown);
-            width: 300px;
-            padding: 0.8rem;
-            border: none;
-            border-radius: 8px;
-            color: white;
-            font-family: 'Playfair Display', serif;
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-        }
-
-        .save-button:hover {
-            opacity: 0.9;
-        }
-
         .preferences-box {
             background-color: var(--box-bg);
             border: 2px solid var(--card-brown);
             border-radius: 15px;
             padding: 0;
-            margin-top: 2rem;
             overflow: hidden;
+            width: 900px;
+            justify-self: center;
         }
 
         .preferences-title {
@@ -250,86 +75,107 @@
                 visibility: visible;
                 opacity: 1;
             }
-
-        .change-button {
-            width: 200px;
-            padding: 0.8rem;
-            border: none;
-            border-radius: 8px;
-            color: white;
-            background-color: var(--card-brown);
-            font-family: 'Playfair Display', serif;
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-        }
     </style>
 </head>
 <body>
-        <header class="header">
-            <a asp-page="/Index" class="logo">BookRec</a>
-            <nav class="nav-links">
-                <a asp-page="/Search" class="nav-link">Подобрать книгу</a>
-                <a asp-page="/Account" class="nav-link">Аккаунт</a>
-            </nav>
-        </header>
+    <header class="header">
+        <a asp-page="/Index" class="logo">Ink Cloud</a>
+        <nav class="nav-links">
+            <a asp-page="/Search" class="nav-link">Подобрать книгу</a>
+            <a asp-page="/Account" class="nav-link">Аккаунт</a>
+        </nav>
+    </header>
 
-        <h1 class="main-title">Добро пожаловать, @Model.Username!</h1>
+    <h1 class="main-title">Добро пожаловать, @Model.Account?.Username!</h1>
 
-        <form method="post" asp-page-handler="Logout" style="text-align: center; margin-top: 2rem;">
-            <button type="submit" class="logout-button">Выйти из аккаунта</button>
-        </form>
+    <form method="post" asp-page-handler="Logout" style="text-align: center; margin-top: 2rem;">
+        <button type="submit" class="logout-button">Выйти из аккаунта</button>
+    </form>
 
-    <form method="post" asp-page-handler="Logout">
-        <div class="account-container">
-            <div class="credentials-container">
-                <div class="credential-box login-box">
-                    <h2 class="credential-title">Новый логин</h2>
-                    <div style="padding: 1.5rem;">
-                        <input type="text" class="input-field" placeholder="Новый логин">
-                        <button class="save-button">Сохранить</button>
-                    </div>
+    <div class="account-container">
+        <div class="credentials-container">
+            <form method="post" asp-page-handler="ChangeLogin" class="credential-box login-box">
+                <h2 class="credential-title">Новый логин</h2>
+                <div style="padding: 1.5rem;">
+                    <input asp-for="NewLogin" class="input-field" placeholder="Новый логин">
+                    <button type="submit" class="save-button">Сохранить</button>
                 </div>
+            </form>
 
-                <div class="credential-box password-box">
-                    <h2 class="credential-title">Новый пароль</h2>
-                    <div style="padding: 1.5rem;">
-                        <input type="password" class="input-field" placeholder="Новый пароль">
-                        <button class="save-button">Сохранить</button>
-                    </div>
+            <form method="post" asp-page-handler="ChangePassword" class="credential-box password-box">
+                <h2 class="credential-title">Новый пароль</h2>
+                <div style="padding: 1.5rem;">
+                    <input asp-for="NewPassword" type="password" class="input-field" placeholder="Новый пароль">
+                    <button type="submit" class="save-button">Сохранить</button>
                 </div>
-            </div>
+            </form>
+        </div>
+    </div>
 
-            <div class="preferences-box">
-                <h2 class="preferences-title">Ваши предпочтения</h2>
+        <div class="preferences-box">
+            <h2 class="preferences-title">Ваши предпочтения</h2>
 
-                @if (Model.Preferences != null && Model.Preferences.Any())
+            @if (Model.Account != null)
+            {
+                var hasAuthors = Model.Account.AccountAuthors?.Any() == true;
+                var hasGenres = Model.Account.AccountGenres?.Any() == true;
+                var hasCountries = Model.Account.AccountCountries?.Any() == true;
+                var hasYears = !string.IsNullOrWhiteSpace(Model.Account.TimePeriod);
+                var hasPages = Model.Account.MinPages.HasValue || Model.Account.MaxPages.HasValue;
+
+                if (hasAuthors || hasGenres || hasCountries || hasYears || hasPages)
                 {
                     <div class="preferences-grid">
-                        @foreach (var pref in Model.Preferences)
-                        {
-                            <div class="preference-card" style="border: 1px solid #ccc; padding: 1rem; margin-bottom: 1rem; border-radius: 10px; background-color: #f9f9f9;">
-                                <p><strong>Авторы:</strong> @pref.Authors</p>
-                                <p><strong>Жанры:</strong> @pref.Genre</p>
-                                <p><strong>Страна:</strong> @pref.Country</p>
-                                <p><strong>Годы:</strong> @pref.YearFrom - @pref.YearTo</p>
-                                <p><strong>Страницы:</strong> @pref.MinPageCount - @pref.MaxPageCount</p>
-                            </div>
-                        }
-                    </div>
-                    <div style="text-align: center; margin-bottom: 2rem;">
-                        <button class="change-button">Изменить</button>
+                        <div class="preference-card" style="border: 1px solid #ccc; padding: 1rem; margin-bottom: 1rem; border-radius: 10px; background-color: #f9f9f9;">
+
+                            @if (hasAuthors)
+                            {
+                                <p><strong>Авторы:</strong> @string.Join(", ", Model.Account.AccountAuthors.Select(a => a.Author.LastName + " " + a.Author.FirstName))</p>
+                            }
+
+                            @if (hasGenres)
+                            {
+                                <p><strong>Жанры:</strong> @string.Join(", ", Model.Account.AccountGenres.Select(g => g.Genre.GenreName))</p>
+                            }
+
+                            @if (hasCountries)
+                            {
+                                <p><strong>Страны:</strong> @string.Join(", ", Model.Account.AccountCountries.Select(c => c.Country.CountryName))</p>
+                            }
+
+                            @if (hasYears)
+                            {
+                                <p><strong>Годы:</strong> @Model.Account.TimePeriod</p>
+                            }
+
+                            @if (hasPages)
+                            {
+                                <p>
+                                    <strong>Страницы:</strong>
+                                    @(Model.Account.MinPages.HasValue? Model.Account.MinPages.ToString() : "—") -
+                                    @(Model.Account.MaxPages.HasValue? Model.Account.MaxPages.ToString() : "—")
+                                </p>
+                            }
+                        </div>
                     </div>
 
+                    <div style="text-align: center; margin-bottom: 1rem; margin-top: -1rem;">
+                        <form method="post" asp-page-handler="DeletePreferences">
+                            <button type="submit" class="change-button">Удалить</button>
+                        </form>
+                    </div>
                 }
                 else
                 {
                     <p style="padding: 1rem;">Нет сохранённых предпочтений.</p>
                 }
-            </div>
+            }
+            else
+            {
+                <p style="padding: 1rem;">Нет сохранённых предпочтений.</p>
+            }
 
-
-        </div>
-    </form>
+    </div>
 
     <div id="toast" class="toast">@Model.Message</div>
 

@@ -1,19 +1,18 @@
-using System.Configuration;
 using Microsoft.EntityFrameworkCore;
-using BookReс.Data;
+using BookRec.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Регистрация контекста базы данных
 var connectionString = builder.Configuration.GetConnectionString("MySqlConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseMySQL(connectionString));
+    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
 // Добавляем поддержку кеша и сессий
-builder.Services.AddDistributedMemoryCache(); // обязательно для сессий
+builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30); // время жизни сессии
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
@@ -23,7 +22,7 @@ builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Конфигурация конвейера обработки запросов
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
@@ -35,9 +34,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// Подключаем сессии перед авторизацией
-app.UseSession();
-
+app.UseSession(); // сессии обязательно ДО авторизации
 app.UseAuthorization();
 
 app.MapRazorPages();

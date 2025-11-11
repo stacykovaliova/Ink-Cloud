@@ -1,7 +1,8 @@
+using BookRec.Data;
 using BookRec.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using BookReс.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace BookRec.Pages
 {
@@ -15,14 +16,20 @@ namespace BookRec.Pages
         }
 
         public Book Book { get; set; }
-         
+
         public async Task<IActionResult> OnGetAsync(int id)
         {
-            Book = await _context.Books.FindAsync(id);
+            // Загружаем книгу вместе с автором, страной и жанрами
+            Book = await _context.Book
+                .Include(b => b.Author)
+                    .ThenInclude(a => a.Country)
+                .Include(b => b.BookGenres)
+                    .ThenInclude(bg => bg.Genre)
+                .FirstOrDefaultAsync(b => b.IdBook == id);
 
             if (Book == null)
             {
-                return NotFound(); 
+                return NotFound();
             }
 
             return Page();

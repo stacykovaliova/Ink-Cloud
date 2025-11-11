@@ -7,13 +7,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Models\SearchCriteria.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="wwwroot\library.jfif" />
     <None Include="wwwroot\popular.jfif" />
     <None Include="wwwroot\recomended.jfif" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MySql.EntityFrameworkCore" Version="9.0.0" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
   </ItemGroup>
 
 </Project>

@@ -9,133 +9,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookRec - Подбор книг</title>
+    <title>Ink Cloud - Подбор книг</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-
-
+    <link type="text/css" href="~/css/site.css" rel="stylesheet" />
     <style>
-        :root {
-            --primary-bg: #fdf6e3;
-            --card-brown: #553322;
-            --card-green: #2d4134;
-            --card-purple: #382838;
-            --text-color: #2c1810;
-            --box-bg: #fdf6e3;
-            --border-color: #8b4513;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Playfair Display', serif;
-            background-color: var(--primary-bg);
-            min-height: 100vh;
-            position: relative;
-        }
-
-            body::before {
-                content: '';
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: url('https://i.pinimg.com/736x/6b/70/ba/6b70ba7d2c5e042a9c27b36fe0c0435f.jpg');
-                opacity: 0.2;
-                z-index: -1;
-                pointer-events: none;
-            }
-
-        .header {
-            padding: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: var(--primary-bg);
-            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
-        }
-
-        .logo {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--text-color);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-link {
-            color: var(--text-color);
-            text-decoration: none;
-            font-size: 1.2rem;
-            transition: color 0.3s ease;
-        }
-
-            .nav-link:hover {
-                color: #8b4513;
-            }
-
-        .main-title {
-            text-align: center;
-            padding: 1rem;
-            font-size: 1.5rem;
-            color: var(--text-color);
-            font-style: italic;
-            background-color: var(--primary-bg);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            margin: 1rem 0;
-        }
-
-        .preferences-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            padding: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .preference-box {
-            background-color: var(--box-bg);
-            border-radius: 15px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-            .preference-box:nth-child(3n+1) {
-                border: 2px solid var(--card-brown);
-            }
-
-            .preference-box:nth-child(3n+2) {
-                border: 2px solid var(--card-green);
-            }
-
-            .preference-box:nth-child(3n+3) {
-                border: 2px solid var(--card-purple);
-            }
-
-            .preference-box:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-            }
-
-        .preference-title {
-            font-size: 1.3rem;
-            color: var(--text-color);
-            margin-bottom: 1rem;
-            text-align: center;
-            font-weight: bold;
-        }
-
         .select2-container--default .select2-selection--multiple {
             border: 2px solid var(--border-color) !important;
             border-radius: 4px !important;
@@ -150,7 +28,7 @@
             }
 
             .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
-                color: var(--text-color) !important;
+                color: white !important;
             }
 
         .select2-container--default .select2-results__option--highlighted {
@@ -174,49 +52,15 @@
             height: 21px;
         }
 
-        .btn-submit {
-            display: block;
-            margin: 2rem auto;
-            padding: 1rem 2rem;
-            font-size: 1.2rem;
-            font-family: 'Playfair Display', serif;
-            color: white;
-            background-color: var(--card-brown);
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-            .btn-submit:hover {
-                background-color: #8b4513;
-            }
-
-        .tab-button {
-            background-color: var(--card-brown);
-            color: white;
-            border: none;
-            padding: 0.7rem 1.5rem;
-            margin: 0.5rem;
-            font-size: 1rem;
-            font-family: 'Playfair Display', serif;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-
-            .tab-button:hover {
-                background-color: #8b4513;
-            }
-
         #quiz-tab .preference-box {
             margin-bottom: 1.5rem;
         }
     </style>
+
 </head>
 <body>
     <header class="header">
-        <a asp-page="/Index" class="logo">BookRec</a>
+        <a asp-page="/Index" class="logo">Ink Cloud</a>
         <nav class="nav-links">
             <a asp-page="/Search" class="nav-link">Подобрать книгу</a>
             <a asp-page="/Account" class="nav-link">Аккаунт</a>
@@ -231,164 +75,270 @@
     </div>
 
     <div id="filters-tab">
-    <form method="post" asp-page-handler="SearchBooks">
-        <div class="preferences-container">
-            <div class="preference-box">
-                <h2 class="preference-title">Автор</h2>
-                <select class="preference-select" name="Authors" multiple="multiple">
-                    @foreach (var author in Model.BookPreferences.Author)
-                    {
-                        <option value="@author">@author</option>
-                    }
-                </select>
+        <form method="post" asp-page-handler="SearchBooks">
+            <div class="preferences-container">
+                <div class="preference-box">
+                    <h2 class="preference-title">Автор</h2>
+                    <select class="preference-select" asp-for="SelectedAuthors" multiple="multiple">
+                        @foreach (var author in Model.BookPreferences.Author)
+                        {
+                            <option value="@author">@author</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="preference-box">
+                    <h2 class="preference-title">Жанр</h2>
+                    <select class="preference-select" asp-for="SelectedGenres" multiple="multiple">
+                        @foreach (var genre in Model.BookPreferences.Genre)
+                        {
+                            <option value="@genre">@genre</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="preference-box">
+                    <h2 class="preference-title">Год написания</h2>
+                    <select class="preference-select" asp-for="SelectedYears" multiple="multiple">
+                        @foreach (var year in Model.BookPreferences.Year)
+                        {
+                            <option value="@year">@year</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="preference-box">
+                    <h2 class="preference-title">Страна</h2>
+                    <select class="preference-select" asp-for="SelectedCountries" multiple="multiple">
+                        @foreach (var country in Model.BookPreferences.Country)
+                        {
+                            <option value="@country">@country</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="preference-box">
+                    <h2 class="preference-title">Количество страниц</h2>
+                    <select class="preference-select" asp-for="SelectedPageCounts" multiple="multiple">
+                        @foreach (var pages in Model.BookPreferences.Page_Count)
+                        {
+                            <option value="@pages">@pages страниц</option>
+                        }
+                    </select>
+                </div>
+
             </div>
 
-            <div class="preference-box">
-                <h2 class="preference-title">Жанр</h2>
-                <select class="preference-select" name="Genres" multiple="multiple">
-                    @foreach (var genre in Model.BookPreferences.Genre)
-                    {
-                        <option value="@genre">@genre</option>
-                    }
-                </select>
-            </div>
 
-            <div class="preference-box">
-                <h2 class="preference-title">Год написания</h2>
-                <select class="preference-select" name="Years" multiple="multiple">
-                    @foreach (var year in Model.BookPreferences.Year)
-                    {
-                        <option value="@year">@year</option>
-                    }
-                </select>
+            <div class="btn-container">
+                <button type="submit" class="btn-submit">Подобрать книги</button>
+                <button type="submit" formaction="?handler=SaveFilters" class="btn-submit">Сохранить фильтры в аккаунте</button>
             </div>
-
-            <div class="preference-box">
-                <h2 class="preference-title">Страна</h2>
-                <select class="preference-select" name="Country" multiple="multiple">
-                    @foreach (var country in Model.BookPreferences.Country)
-                    {
-                        <option value="@country">@country</option>
-                    }
-                </select>
-            </div>
-
-            <div class="preference-box">
-                <h2 class="preference-title">Оценка</h2>
-                <select class="preference-select" name="Ratings" multiple="multiple">
-                    @foreach (var rating in Model.BookPreferences.Rating)
-                    {
-                        <option value="@rating">@rating звезд</option>
-                    }
-                </select>
-            </div>
-
-            <div class="preference-box">
-                <h2 class="preference-title">Количество страниц</h2>
-                <select class="preference-select" name="PageCounts" multiple="multiple">
-                    @foreach (var pages in Model.BookPreferences.Page_Count)
-                    {
-                        <option value="@pages">@pages страниц</option>
-                    }
-                </select>
-            </div>
-        </div>
-
-        <button type="submit" class="btn-submit">Подобрать книги</button>
-    </form>
+        </form>
     </div>
 
     <div id="quiz-tab" style="display:none; padding: 2rem; max-width: 800px; margin: 0 auto;">
-        <form method="post" asp-page-handler="TakeQuiz">
-            <div class="preference-box">
-                <p class="preference-title">1. Какой твой любимый цвет?</p>
-                <label><input type="radio" name="Q1" value="A" required /> Голубой</label><br />
-                <label><input type="radio" name="Q1" value="B" /> Чёрный</label><br />
-                <label><input type="radio" name="Q1" value="C" /> Зелёный</label><br />
-                <label><input type="radio" name="Q1" value="D" /> Красный</label><br />
-                <label><input type="radio" name="Q1" value="E" /> Бежевый</label>
-            </div>
+        <div style="text-align: center; margin-bottom: 1rem;">
+            <button type="button" class="tab-button inner" onclick="showInnerTab('quiz1')">Тест №1</button>
+            <button type="button" class="tab-button inner" onclick="showInnerTab('quiz2')">Тест №2</button>
+        </div>
 
-            <div class="preference-box">
-                <p class="preference-title">2. Какую погоду ты предпочитаешь?</p>
-                <label><input type="radio" name="Q2" value="A" required /> Солнечно и тепло</label><br />
-                <label><input type="radio" name="Q2" value="B" /> Пасмурно и дождливо</label><br />
-                <label><input type="radio" name="Q2" value="C" /> Снежно</label><br />
-                <label><input type="radio" name="Q2" value="D" /> Туман и ветер</label><br />
-                <label><input type="radio" name="Q2" value="E" /> Лёгкий бриз у моря</label>
-            </div>
+        <!-- Первый тест -->
+        <div id="quiz1" class="inner-tab" style="display:block;">
+            <form method="post" asp-page-handler="TakeQuiz1">
+                <h2 class="preference-title" style="text-align:center;">Тест №1 — Определи свой книжный вкус</h2>
 
-            <div class="preference-box">
-                <p class="preference-title">3. Любимое время года:</p>
-                <label><input type="radio" name="Q3" value="A" required /> Весна</label><br />
-                <label><input type="radio" name="Q3" value="B" /> Зима</label><br />
-                <label><input type="radio" name="Q3" value="C" /> Осень</label><br />
-                <label><input type="radio" name="Q3" value="D" /> Лето</label>
-            </div>
+                <div class="preference-box">
+                    <p class="preference-title">1. Какой твой любимый цвет?</p>
+                    <label><input type="radio" name="Q1" value="A" required /> Голубой</label><br />
+                    <label><input type="radio" name="Q1" value="B" /> Чёрный</label><br />
+                    <label><input type="radio" name="Q1" value="C" /> Зелёный</label><br />
+                    <label><input type="radio" name="Q1" value="D" /> Красный</label><br />
+                    <label><input type="radio" name="Q1" value="E" /> Бежевый</label>
+                </div>
 
-            <div class="preference-box">
-                <p class="preference-title">4. Что ты выберешь на обед?</p>
-                <label><input type="radio" name="Q4" value="A" required /> Бургер</label><br />
-                <label><input type="radio" name="Q4" value="B" /> Паста</label><br />
-                <label><input type="radio" name="Q4" value="C" /> Салат</label><br />
-                <label><input type="radio" name="Q4" value="D" /> Суши</label><br />
-                <label><input type="radio" name="Q4" value="E" /> Домашний суп</label>
-            </div>
+                <div class="preference-box">
+                    <p class="preference-title">2. Какую погоду ты предпочитаешь?</p>
+                    <label><input type="radio" name="Q2" value="A" required /> Солнечно и тепло</label><br />
+                    <label><input type="radio" name="Q2" value="B" /> Пасмурно и дождливо</label><br />
+                    <label><input type="radio" name="Q2" value="C" /> Снежно</label><br />
+                    <label><input type="radio" name="Q2" value="D" /> Туман и ветер</label><br />
+                    <label><input type="radio" name="Q2" value="E" /> Лёгкий бриз у моря</label>
+                </div>
 
-            <div class="preference-box">
-                <p class="preference-title">5. Любимый напиток:</p>
-                <label><input type="radio" name="Q5" value="A" required /> Кофе</label><br />
-                <label><input type="radio" name="Q5" value="B" /> Чай</label><br />
-                <label><input type="radio" name="Q5" value="C" /> Лимонад</label><br />
-                <label><input type="radio" name="Q5" value="D" /> Какао</label><br />
-                <label><input type="radio" name="Q5" value="E" /> Вода</label>
-            </div>
+                <div class="preference-box">
+                    <p class="preference-title">3. Любимое время года:</p>
+                    <label><input type="radio" name="Q3" value="A" required /> Весна</label><br />
+                    <label><input type="radio" name="Q3" value="B" /> Зима</label><br />
+                    <label><input type="radio" name="Q3" value="C" /> Осень</label><br />
+                    <label><input type="radio" name="Q3" value="D" /> Лето</label>
+                </div>
 
-            <div class="preference-box">
-                <p class="preference-title">6. Какое хобби тебе ближе?</p>
-                <label><input type="radio" name="Q6" value="A" required /> Чтение</label><br />
-                <label><input type="radio" name="Q6" value="B" /> Путешествия</label><br />
-                <label><input type="radio" name="Q6" value="C" /> Искусство</label><br />
-                <label><input type="radio" name="Q6" value="D" /> Игры</label><br />
-                <label><input type="radio" name="Q6" value="E" /> Рукоделие</label>
-            </div>
+                <div class="preference-box">
+                    <p class="preference-title">4. Что ты выберешь на обед?</p>
+                    <label><input type="radio" name="Q4" value="A" required /> Бургер</label><br />
+                    <label><input type="radio" name="Q4" value="B" /> Паста</label><br />
+                    <label><input type="radio" name="Q4" value="C" /> Салат</label><br />
+                    <label><input type="radio" name="Q4" value="D" /> Суши</label><br />
+                    <label><input type="radio" name="Q4" value="E" /> Домашний суп</label>
+                </div>
 
-            <div class="preference-box">
-                <p class="preference-title">7. Ты больше интроверт или экстраверт?</p>
-                <label><input type="radio" name="Q7" value="A" required /> Интроверт</label><br />
-                <label><input type="radio" name="Q7" value="B" /> Экстраверт</label><br />
-                <label><input type="radio" name="Q7" value="C" /> Зависит от ситуации</label>
-            </div>
+                <div class="preference-box">
+                    <p class="preference-title">5. Любимый напиток:</p>
+                    <label><input type="radio" name="Q5" value="A" required /> Кофе</label><br />
+                    <label><input type="radio" name="Q5" value="B" /> Чай</label><br />
+                    <label><input type="radio" name="Q5" value="C" /> Лимонад</label><br />
+                    <label><input type="radio" name="Q5" value="D" /> Какао</label><br />
+                    <label><input type="radio" name="Q5" value="E" /> Вода</label>
+                </div>
 
-            <div class="preference-box">
-                <p class="preference-title">8. Какую атмосферу ты ищешь в книге?</p>
-                <label><input type="radio" name="Q8" value="A" required /> Теплую и уютную</label><br />
-                <label><input type="radio" name="Q8" value="B" /> Мрачную и напряжённую</label><br />
-                <label><input type="radio" name="Q8" value="C" /> Романтичную</label><br />
-                <label><input type="radio" name="Q8" value="D" /> Волшебную</label><br />
-                <label><input type="radio" name="Q8" value="E" /> Забавную и лёгкую</label>
-            </div>
+                <div class="preference-box">
+                    <p class="preference-title">6. Какое хобби тебе ближе?</p>
+                    <label><input type="radio" name="Q6" value="A" required /> Чтение</label><br />
+                    <label><input type="radio" name="Q6" value="B" /> Путешествия</label><br />
+                    <label><input type="radio" name="Q6" value="C" /> Искусство</label><br />
+                    <label><input type="radio" name="Q6" value="D" /> Игры</label><br />
+                    <label><input type="radio" name="Q6" value="E" /> Рукоделие</label>
+                </div>
 
-            <div class="preference-box">
-                <p class="preference-title">9. Какой жанр ты чаще читаешь?</p>
-                <label><input type="radio" name="Q9" value="A" required /> Фэнтези</label><br />
-                <label><input type="radio" name="Q9" value="B" /> Детектив</label><br />
-                <label><input type="radio" name="Q9" value="C" /> Роман</label><br />
-                <label><input type="radio" name="Q9" value="D" /> Приключения</label><br />
-                <label><input type="radio" name="Q9" value="E" /> Драма</label>
-            </div>
+                <div class="preference-box">
+                    <p class="preference-title">7. Ты больше интроверт или экстраверт?</p>
+                    <label><input type="radio" name="Q7" value="A" required /> Интроверт</label><br />
+                    <label><input type="radio" name="Q7" value="B" /> Экстраверт</label><br />
+                    <label><input type="radio" name="Q7" value="C" /> Зависит от ситуации</label>
+                </div>
 
-            <div class="preference-box">
-                <p class="preference-title">10. Какой стиль написания ты предпочитаешь?</p>
-                <label><input type="radio" name="Q10" value="A" required /> Лёгкий, разговорный</label><br />
-                <label><input type="radio" name="Q10" value="B" /> Поэтичный, образный</label><br />
-                <label><input type="radio" name="Q10" value="C" /> Простой и прямой</label><br />
-                <label><input type="radio" name="Q10" value="D" /> Богатый деталями</label><br />
-                <label><input type="radio" name="Q10" value="E" /> Ироничный</label>
-            </div>
+                <div class="preference-box">
+                    <p class="preference-title">8. Какую атмосферу ты ищешь в книге?</p>
+                    <label><input type="radio" name="Q8" value="A" required /> Теплую и уютную</label><br />
+                    <label><input type="radio" name="Q8" value="B" /> Мрачную и напряжённую</label><br />
+                    <label><input type="radio" name="Q8" value="C" /> Романтичную</label><br />
+                    <label><input type="radio" name="Q8" value="D" /> Волшебную</label><br />
+                    <label><input type="radio" name="Q8" value="E" /> Забавную и лёгкую</label>
+                </div>
 
-            <button type="submit" class="btn-submit">Получить рекомендации</button>
-        </form>
+                <div class="preference-box">
+                    <p class="preference-title">9. Какой жанр ты чаще читаешь?</p>
+                    <label><input type="radio" name="Q9" value="A" required /> Фэнтези</label><br />
+                    <label><input type="radio" name="Q9" value="B" /> Детектив</label><br />
+                    <label><input type="radio" name="Q9" value="C" /> Роман</label><br />
+                    <label><input type="radio" name="Q9" value="D" /> Приключения</label><br />
+                    <label><input type="radio" name="Q9" value="E" /> Драма</label>
+                </div>
+
+                <div class="preference-box">
+                    <p class="preference-title">10. Какой стиль написания ты предпочитаешь?</p>
+                    <label><input type="radio" name="Q10" value="A" required /> Лёгкий, разговорный</label><br />
+                    <label><input type="radio" name="Q10" value="B" /> Поэтичный, образный</label><br />
+                    <label><input type="radio" name="Q10" value="C" /> Простой и прямой</label><br />
+                    <label><input type="radio" name="Q10" value="D" /> Богатый деталями</label><br />
+                    <label><input type="radio" name="Q10" value="E" /> Ироничный</label>
+                </div>
+
+                <button type="submit" class="btn-submit">Получить рекомендации</button>
+            </form>
+        </div>
+
+        <!-- Второй тест -->
+        <div id="quiz2" class="inner-tab" style="display:none;">
+            <form method="post" asp-page-handler="TakeQuiz2">
+                <h2 class="preference-title" style="text-align:center;">Тест №2 — Что ты ищешь в книгах?</h2>
+
+                <div class="preference-box">
+                    <p class="preference-title">1. Что для тебя главное в книге?</p>
+                    <label><input type="radio" name="Q1" value="A" required /> Глубокие мысли</label><br />
+                    <label><input type="radio" name="Q1" value="B" /> Сюжет и интрига</label><br />
+                    <label><input type="radio" name="Q1" value="C" /> Эмоции и чувства</label><br />
+                    <label><input type="radio" name="Q1" value="D" /> Приключения</label><br />
+                    <label><input type="radio" name="Q1" value="E" /> Атмосфера и язык</label>
+                </div>
+
+                <div class="preference-box">
+                    <p class="preference-title">2. Что ты чувствуешь после хорошей книги?</p>
+                    <label><input type="radio" name="Q2" value="A" required /> Вдохновение и мотивацию</label><br />
+                    <label><input type="radio" name="Q2" value="B" /> Грусть и размышления</label><br />
+                    <label><input type="radio" name="Q2" value="C" /> Радость и тепло</label><br />
+                    <label><input type="radio" name="Q2" value="D" /> Восторг и азарт</label><br />
+                    <label><input type="radio" name="Q2" value="E" /> Спокойствие и уют</label>
+                </div>
+
+                <div class="preference-box">
+                    <p class="preference-title">3. Что ты делаешь, если книга скучная?</p>
+                    <label><input type="radio" name="Q3" value="A" required /> Всё равно дочитываю</label><br />
+                    <label><input type="radio" name="Q3" value="B" /> Пропускаю части</label><br />
+                    <label><input type="radio" name="Q3" value="C" /> Закрываю и начинаю новую</label><br />
+                    <label><input type="radio" name="Q3" value="D" /> Пытаюсь понять, почему она такая</label><br />
+                    <label><input type="radio" name="Q3" value="E" /> Обсуждаю с друзьями</label>
+                </div>
+
+                <div class="preference-box">
+                    <p class="preference-title">4. Где ты чаще читаешь?</p>
+                    <label><input type="radio" name="Q4" value="A" required /> Дома, в тишине</label><br />
+                    <label><input type="radio" name="Q4" value="B" /> В транспорте</label><br />
+                    <label><input type="radio" name="Q4" value="C" /> В кафе</label><br />
+                    <label><input type="radio" name="Q4" value="D" /> На природе</label><br />
+                    <label><input type="radio" name="Q4" value="E" /> Где угодно</label>
+                </div>
+
+                <div class="preference-box">
+                    <p class="preference-title">5. Что делает книгу идеальной?</p>
+                    <label><input type="radio" name="Q5" value="A" required /> Психологическая глубина</label><br />
+                    <label><input type="radio" name="Q5" value="B" /> Неожиданный финал</label><br />
+                    <label><input type="radio" name="Q5" value="C" /> Красивый язык</label><br />
+                    <label><input type="radio" name="Q5" value="D" /> Сильный герой</label><br />
+                    <label><input type="radio" name="Q5" value="E" /> Атмосфера уюта</label>
+                </div>
+
+                <div class="preference-box">
+                    <p class="preference-title">6. Какой тип героя тебе ближе?</p>
+                    <label><input type="radio" name="Q6" value="A" required /> Сильный и решительный</label><br />
+                    <label><input type="radio" name="Q6" value="B" /> Мудрый наблюдатель</label><br />
+                    <label><input type="radio" name="Q6" value="C" /> Мечтатель и романтик</label><br />
+                    <label><input type="radio" name="Q6" value="D" /> Бунтарь</label><br />
+                    <label><input type="radio" name="Q6" value="E" /> Добряк, который помогает другим</label>
+                </div>
+
+                <div class="preference-box">
+                    <p class="preference-title">7. Какое время суток тебе приятнее для чтения?</p>
+                    <label><input type="radio" name="Q7" value="A" required /> Утро</label><br />
+                    <label><input type="radio" name="Q7" value="B" /> День</label><br />
+                    <label><input type="radio" name="Q7" value="C" /> Вечер</label><br />
+                    <label><input type="radio" name="Q7" value="D" /> Ночь</label><br />
+                    <label><input type="radio" name="Q7" value="E" /> Когда есть вдохновение</label>
+                </div>
+
+                <div class="preference-box">
+                    <p class="preference-title">8. Что ты хочешь получить от книги?</p>
+                    <label><input type="radio" name="Q8" value="A" required /> Удовольствие и отдых</label><br />
+                    <label><input type="radio" name="Q8" value="B" /> Знания</label><br />
+                    <label><input type="radio" name="Q8" value="C" /> Эмоции</label><br />
+                    <label><input type="radio" name="Q8" value="D" /> Вдохновение</label><br />
+                    <label><input type="radio" name="Q8" value="E" /> Новый взгляд на жизнь</label>
+                </div>
+
+                <div class="preference-box">
+                    <p class="preference-title">9. Где ты чаще читаешь?</p>
+                    <label><input type="radio" name="Q9" value="A" required /> В транспорте</label><br />
+                    <label><input type="radio" name="Q9" value="B" /> Дома в постели</label><br />
+                    <label><input type="radio" name="Q9" value="C" /> В кафе</label><br />
+                    <label><input type="radio" name="Q9" value="D" /> На природе</label><br />
+                    <label><input type="radio" name="Q9" value="E" /> Где придётся</label>
+                </div>
+
+                <div class="preference-box">
+                    <p class="preference-title">10. Если бы книга была фильмом, какой жанр это был бы?</p>
+                    <label><input type="radio" name="Q10" value="A" required /> Фэнтези</label><br />
+                    <label><input type="radio" name="Q10" value="B" /> Триллер</label><br />
+                    <label><input type="radio" name="Q10" value="C" /> Романтическая драма</label><br />
+                    <label><input type="radio" name="Q10" value="D" /> Комедия</label><br />
+                    <label><input type="radio" name="Q10" value="E" /> Биография</label>
+                </div>
+
+                <button type="submit" class="btn-submit">Показать результат</button>
+            </form>
+        </div>
+
+
     </div>
 
 
@@ -407,6 +357,12 @@
         function showTab(tab) {
             document.getElementById('filters-tab').style.display = (tab === 'filters') ? 'block' : 'none';
             document.getElementById('quiz-tab').style.display = (tab === 'quiz') ? 'block' : 'none';
+        }
+        
+        function showInnerTab(tabId) {
+            const tabs = document.querySelectorAll('.inner-tab');
+            tabs.forEach(tab => tab.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
         }
 
         document.addEventListener('DOMContentLoaded', () => {

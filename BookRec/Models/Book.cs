@@ -1,18 +1,38 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BookRec.Models
 {
     public class Book
     {
-        public int Id { get; set; }
+        [Key]
+        [Column("idBook")]
+        public int IdBook { get; set; }
+
+        [Required]
+        [Column("title")]
         public string Title { get; set; }
-        public string Author { get; set; }
-        public int Year { get; set; }
-        public string Description { get; set; }
-        public int Page_Count { get; set; }
-        public string Cover_Image { get; set; }
-        public double Rating { get; set; }
-        public string Genre { get; set; }
-        public string Country { get; set; }
+
+        [Column("annotation")]
+        public string Annotation { get; set; }
+
+        [Column("idAuthor")]
+        public int? IdAuthor { get; set; }
+
+        [ForeignKey("IdAuthor")]
+        public Author Author { get; set; }
+
+        [Column("pageCount")]
+        public int? PageCount { get; set; }
+
+        [Column("cover")]
+        public string Cover { get; set; }
+
+        [Column("yearWritten")]
+        public int? YearWritten { get; set; }
+
+        public ICollection<GroupBookGenre> BookGenres { get; set; }
+        public ICollection<GroupAccountBook> AccountBooks { get; set; }
     }
 }

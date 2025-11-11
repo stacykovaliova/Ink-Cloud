@@ -1,180 +1,43 @@
 ﻿@page
 @model BookRec.Pages.RecomendedBooksModel
 @{
-    ViewData["Title"] = "Рекомендуем";
+    ViewData["Title"] = "Рекомендуем Вам";
 }
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookRec - Рекомендуем</title>
+    <title>Ink Cloud - Рекомендуем Вам</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-bg: #fdf6e3;
-            --secondary-color: #8b4513;
-            --card-bg: #fdf6e3;
-            --text-color: #2c1810;
-            --shadow-color: rgba(139, 69, 19, 0.2);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Playfair Display', serif;
-            background-color: var(--primary-bg);
-            position: relative;
-            min-height: 100vh;
-        }
-
-            body::before {
-                content: '';
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: url('https://i.pinimg.com/736x/6b/70/ba/6b70ba7d2c5e042a9c27b36fe0c0435f.jpg');
-                opacity: 0.2;
-                z-index: -1;
-                pointer-events: none;
-            }
-
-        .header {
-            padding: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: var(--primary-bg);
-            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
-        }
-
-        .logo {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--text-color);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-link {
-            color: var(--text-color);
-            text-decoration: none;
-            font-size: 1.2rem;
-            transition: color 0.3s ease;
-        }
-
-            .nav-link:hover {
-                color: #8b4513;
-            }
-
-        .main-title {
-            text-align: center;
-            padding: 1rem;
-            font-size: 1.5rem;
-            color: var(--text-color);
-            font-style: italic;
-            background-color: var(--primary-bg);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            margin: 1rem 0;
-        }
-
-        .books-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            padding: 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .book-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            padding: 1rem;
-            display: flex;
-            flex-direction: row;
-            align-items: flex-start;
-            gap: 1rem;
-            box-shadow: 8px 8px 15px var(--shadow-color), -8px -8px 15px rgba(255, 255, 255, 0.1);
-            transform: translateY(0);
-            transition: transform 0.3s ease;
-            width: 300px;
-            height: 250px;
-            text-decoration: none;
-            color: inherit;
-        }
-
-            .book-card:hover {
-                transform: translateY(-5px);
-                text-decoration: none;
-            }
-
-        .book-image {
-            width: 135px;
-            height: 218px;
-            object-fit: cover;
-            border-radius: 10px;
-            background: #ddd;
-            margin: auto;
-        }
-
-        .book-info {
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            gap: 0.5rem;
-        }
-
-        .book-title {
-            font-size: 1rem;
-            font-weight: bold;
-            margin-bottom: 0;
-        }
-
-        .book-author {
-            color: var(--secondary-color);
-            margin-bottom: 0;
-        }
-
-        .message {
-            text-align: center;
-            font-size: 1.2rem;
-            padding: 1rem;
-            color: var(--text-color);
-        }
-    </style>
+    <link type="text/css" href="~/css/site.css" rel="stylesheet" />
 </head>
 <body>
     <header class="header">
-        <a asp-page="/Index" class="logo">BookRec</a>
+        <a asp-page="/Index" class="logo">Ink Cloud</a>
         <nav class="nav-links">
             <a asp-page="/Search" class="nav-link">Подобрать книгу</a>
             <a asp-page="/Account" class="nav-link">Аккаунт</a>
         </nav>
     </header>
 
-    <h1 class="main-title">Рекомендуем вам, @Model.Username</h1>
+    <h1 class="main-title">Рекомендуем Вам, @Model.Username</h1>
 
     @if (Model.Books != null && Model.Books.Any())
     {
         <div class="books-grid">
             @foreach (var book in Model.Books)
             {
-                <a asp-page="/InfoBook" asp-route-id="@book.Id" class="book-card">
-                    <img src="@book.Cover_Image" alt="Book Cover" class="book-image">
-                    <div class="book-info">
-                        <div class="book-title">@book.Title</div>
-                        <div class="book-author">@book.Author</div>
+                <a asp-page="/InfoBook" asp-route-id="@book.IdBook" class="book-card">
+                    <img src="@book.Cover" alt="Book Cover" class="book-image-small">
+                    <div class="book-info-card">
+                        <div class="book-title-small">@book.Title</div>
+                        <div class="book-author">
+                            @if (book.Author != null)
+                            {
+                                @($"{book.Author.FirstName} {book.Author.LastName}")
+                            }
+                        </div>
                     </div>
                 </a>
             }

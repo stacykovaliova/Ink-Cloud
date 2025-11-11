@@ -1,5 +1,5 @@
 using BookRec.Models;
-using BookReс.Data;
+using BookRec.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -17,107 +17,126 @@ namespace BookRec.Pages
 
         public List<Book> Books { get; set; } = new();
 
-        [BindProperty]
+        [BindProperty(SupportsGet = true)]
         public string Authors { get; set; }
 
-        [BindProperty]
+        [BindProperty(SupportsGet = true)]
         public string Genres { get; set; }
 
-        [BindProperty]
-        public string Years { get; set; }
-
-        [BindProperty]
+        [BindProperty(SupportsGet = true)]
         public string Countries { get; set; }
 
-        [BindProperty]
-        public string Ratings { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public string Years { get; set; }
 
-        [BindProperty]
+        [BindProperty(SupportsGet = true)]
         public string PageCounts { get; set; }
 
-        public async Task OnGetAsync(string authors, string genres, string years, string countries, string ratings, string pageCounts)
+        public async Task OnGetAsync()
         {
-            Authors = authors;
-            Genres = genres;
-            Years = years;
-            Countries = countries;
-            Ratings = ratings;
-            PageCounts = pageCounts;
+            string testGenre = TempData["TestGenre"] as string ?? HttpContext.Session.GetString("TestGenre");
 
-            var authorsList = string.IsNullOrEmpty(authors) ? new List<string>() : authors.Split(',').ToList();
-            var genresList = string.IsNullOrEmpty(genres) ? new List<string>() : genres.Split(',').ToList();
-            var yearsList = string.IsNullOrEmpty(years) ? new List<int>() : years.Split(',').Select(int.Parse).ToList();
-            var countriesList = string.IsNullOrEmpty(countries) ? new List<string>() : countries.Split(',').ToList();
-            var ratingsList = string.IsNullOrEmpty(ratings) ? new List<double>() : ratings.Split(',').Select(double.Parse).ToList();
-            var pageCountsList = string.IsNullOrEmpty(pageCounts) ? new List<int>() : pageCounts.Split(',').Select(int.Parse).ToList();
+            var query = _context.Book
+                .Include(b => b.Author).ThenInclude(a => a.Country)
+                .Include(b => b.BookGenres).ThenInclude(bg => bg.Genre)
+                .AsQueryable();
 
-            var hasAnyFilter = authorsList.Any() || genresList.Any() || yearsList.Any() || countriesList.Any() || ratingsList.Any() || pageCountsList.Any();
+            if (!string.IsNullOrEmpty(testGenre))
+            {
+                query = query.Where(b => b.BookGenres.Any(bg => bg.Genre.GenreName == testGenre));
+            }
+            else
+            {
 
-            Books = await _context.Books
-                .Where(b =>
-                    //!hasAnyFilter ||
-                    authorsList.Contains(b.Author) ||
-                    genresList.Contains(b.Genre) ||
-                    yearsList.Contains(b.Year) ||
-                    countriesList.Contains(b.Country) ||
-                    ratingsList.Contains(b.Rating) ||
-                    pageCountsList.Contains(b.Page_Count)
-                )
-                .Distinct()
-                .ToListAsync();
+                var authorList = (Authors ?? "")
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(a => a.Trim())
+                    .ToList();
+
+                var genreList = (Genres ?? "")
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(g => g.Trim())
+                    .ToList();
+
+                var countryList = (Countries ?? "")
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(c => c.Trim())
+                    .ToList();
+
+                var yearList = (Years ?? "")
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(int.Parse)
+                    .ToList();
+
+                var pageCountList = (PageCounts ?? "")
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(int.Parse)
+                    .ToList();
+
+                if (authorList.Any())
+                {
+                    query = query.Where(b => authorList.Contains(b.Author.LastName + " " + b.Author.FirstName));
+                }
+
+                if (genreList.Any())
+                {
+                    query = query.Where(b => b.BookGenres.Any(bg => genreList.Contains(bg.Genre.GenreName)));
+                }
+
+                if (countryList.Any())
+                {
+                    query = query.Where(b => b.Author.Country != null && countryList.Contains(b.Author.Country.CountryName));
+                }
+
+                if (yearList.Any())
+                {
+                    query = query.Where(b => b.YearWritten.HasValue && yearList.Contains(b.YearWritten.Value));
+                }
+
+                if (pageCountList.Any())
+                {
+                    query = query.Where(b => b.PageCount.HasValue && pageCountList.Contains(b.PageCount.Value));
+                }
+            }
+
+            Books = await query.Distinct().ToListAsync();
         }
 
-        public async Task<IActionResult> OnPostSaveRecommendationsAsync()
+
+        public async Task<IActionResult> OnPostSaveBooksAsync(List<int> selectedBookIds)
         {
             var username = HttpContext.Session.GetString("Username");
             if (string.IsNullOrEmpty(username))
+            {
+                TempData["Message"] = "Чтобы сохранить книги, войдите в аккаунт.";
                 return RedirectToPage("/Authentication");
+            }
 
-            var user = await _context.Accounts.FirstOrDefaultAsync(a => a.Username == username);
+            var user = await _context.Account.FirstOrDefaultAsync(a => a.Username == username);
             if (user == null)
+            {
+                TempData["Message"] = "Пользователь не найден.";
                 return RedirectToPage("/Authentication");
+            }
 
-            var authorsList = Authors?.Split(',').ToList() ?? new();
-            var genresList = Genres?.Split(',').ToList() ?? new();
-            var yearsList = Years?.Split(',').Select(int.Parse).ToList() ?? new();
-            var countriesList = Countries?.Split(',').ToList() ?? new();
-            var ratingsList = Ratings?.Split(',').Select(double.Parse).ToList() ?? new();
-            var pageCountsList = PageCounts?.Split(',').Select(int.Parse).ToList() ?? new();
-
-            var preference = new UserPreference
+            foreach (var bookId in selectedBookIds)
             {
-                AccountId = user.Id,
-                Authors = string.Join(", ", authorsList),
-                Genre = string.Join(", ", genresList),
-                Country = string.Join(", ", countriesList),
-                YearFrom = yearsList.Any() ? yearsList.Min() : 0,
-                YearTo = yearsList.Any() ? yearsList.Max() : 0,
-                MinPageCount = pageCountsList.Any() ? pageCountsList.Min() : 0,
-                MaxPageCount = pageCountsList.Any() ? pageCountsList.Max() : 0
-            };
-            _context.Preferences.Add(preference);
+                bool exists = await _context.Set<GroupAccountBook>()
+                    .AnyAsync(ab => ab.IdAccount == user.IdAccount && ab.IdBook == bookId);
 
-            var books = await _context.Books.Where(b =>
-                authorsList.Contains(b.Author) ||
-                genresList.Contains(b.Genre) ||
-                countriesList.Contains(b.Country) ||
-                yearsList.Contains(b.Year) ||
-                ratingsList.Contains(b.Rating) ||
-                pageCountsList.Contains(b.Page_Count)
-            ).ToListAsync();
-
-            foreach (var book in books)
-            {
-                _context.RecommendedBooks.Add(new RecommendedBook
+                if (!exists)
                 {
-                    AccountId = user.Id,
-                    BookId = book.Id,
-                    RecommendedAt = DateTime.Now
-                });
+                    _context.Set<GroupAccountBook>().Add(new GroupAccountBook
+                    {
+                        IdAccount = user.IdAccount,
+                        IdBook = bookId
+                    });
+                }
             }
 
             await _context.SaveChangesAsync();
-            return RedirectToPage("/Account", new { message = "saved" });
+            TempData["Message"] = "Книги успешно сохранены в аккаунт!";
+            return RedirectToPage("/RecomendedBooks");
         }
     }
 }

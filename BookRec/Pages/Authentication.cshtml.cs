@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using BookRec.Models;
-using BookReс.Data;
+using BookRec.Data;
 using Microsoft.AspNetCore.Identity;
 using System.Threading.Tasks;
 
@@ -31,17 +31,14 @@ namespace BookRec.Pages
 
         public void OnGet() { }
 
-        // Авторизация
         public async Task<IActionResult> OnPostLoginAsync()
         {
-            var user = await _context.Accounts.FirstOrDefaultAsync(u => u.Username == LoginData.Username);
-
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == LoginData.Username);
             if (user != null)
             {
-                var result = _passwordHasher.VerifyHashedPassword(user, user.Password, LoginData.Password);
+                var result = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, LoginData.Password);
                 if (result == PasswordVerificationResult.Success)
                 {
-                    // Сохраняем в сессию имя пользователя
                     HttpContext.Session.SetString("Username", user.Username);
                     return RedirectToPage("/Account", new { message = "login_success" });
                 }
@@ -51,10 +48,9 @@ namespace BookRec.Pages
             return Page();
         }
 
-        // Регистрация
         public async Task<IActionResult> OnPostRegisterAsync()
         {
-            var existingUser = await _context.Accounts.FirstOrDefaultAsync(u => u.Username == RegisterData.Username);
+            var existingUser = await _context.Account.FirstOrDefaultAsync(u => u.Username == RegisterData.Username);
             if (existingUser != null)
             {
                 RegisterErrorMessage = "Пользователь с таким логином уже существует";
@@ -63,11 +59,11 @@ namespace BookRec.Pages
 
             var newAccount = new Account
             {
-                Username = RegisterData.Username
+                Username = RegisterData.Username,
+                PasswordHash = _passwordHasher.HashPassword(null, RegisterData.Password)
             };
-            newAccount.Password = _passwordHasher.HashPassword(newAccount, RegisterData.Password);
 
-            _context.Accounts.Add(newAccount);
+            _context.Account.Add(newAccount);
             await _context.SaveChangesAsync();
 
             RegisterSuccessMessage = "Успешная регистрация! Теперь вы можете войти.";

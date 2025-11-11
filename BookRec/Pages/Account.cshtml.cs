@@ -2,9 +2,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using BookRec.Models;
-using BookReс.Data;
+using BookRec.Data;
 using Microsoft.AspNetCore.Identity;
 using System.Threading.Tasks;
+using System.Linq;
 
 namespace BookRec.Pages
 {
@@ -25,85 +26,111 @@ namespace BookRec.Pages
         [BindProperty]
         public string NewPassword { get; set; }
 
-        public string Username { get; set; }
+        public Account Account { get; set; }
         public string Message { get; set; }
-
-        public List<UserPreference> Preferences { get; set; }
-        public List<Book> RecommendedBooks { get; set; }
 
         public async Task<IActionResult> OnGetAsync(string message)
         {
-            Username = HttpContext.Session.GetString("Username");
-
-            if (string.IsNullOrEmpty(Username))
-            {
+            var username = HttpContext.Session.GetString("Username");
+            if (string.IsNullOrEmpty(username))
                 return RedirectToPage("/Authentication");
-            }
+
+            Account = await _context.Account
+                .Include(a => a.AccountAuthors).ThenInclude(aa => aa.Author)
+                .Include(a => a.AccountGenres).ThenInclude(ag => ag.Genre)
+                .Include(a => a.AccountCountries).ThenInclude(ac => ac.Country)
+                .FirstOrDefaultAsync(a => a.Username == username);
+
+            if (Account == null) return RedirectToPage("/Authentication");
 
             if (message == "login_success")
-            {
                 Message = "Успешный вход";
-            }
+            else if (message == "preferences_deleted")
+                Message = "Предпочтения удалены";
+            else if (message == "login_changed")
+                Message = "Логин успешно изменён!";
+            else if (message == "password_changed")
+                Message = "Пароль успешно изменён!";
 
-            var account = await _context.Accounts.FirstOrDefaultAsync(a => a.Username == Username);
-            if (account == null) return RedirectToPage("/Authentication");
-
-            Preferences = await _context.Preferences.Where(p => p.AccountId == account.Id).ToListAsync();
-            RecommendedBooks = await _context.RecommendedBooks
-                .Where(r => r.AccountId == account.Id)
-                .Include(r => r.Book)
-                .Select(r => r.Book)
-                .ToListAsync();
-
-            if (message == "saved")
-                Message = "Рекомендации сохранены в аккаунт!";
 
             return Page();
         }
 
         public async Task<IActionResult> OnPostChangeLoginAsync()
         {
-            var currentUsername = HttpContext.Session.GetString("Username");
-            if (string.IsNullOrEmpty(currentUsername)) return RedirectToPage("/Authentication");
+            var username = HttpContext.Session.GetString("Username");
+            if (string.IsNullOrEmpty(username)) return RedirectToPage("/Authentication");
 
-            var user = await _context.Accounts.FirstOrDefaultAsync(u => u.Username == currentUsername);
+            var user = await _context.Account.FirstOrDefaultAsync(a => a.Username == username);
             if (user != null && !string.IsNullOrWhiteSpace(NewLogin))
             {
                 user.Username = NewLogin;
                 await _context.SaveChangesAsync();
-
-                HttpContext.Session.SetString("Username", NewLogin); 
-                Message = "Логин успешно изменён!";
+                HttpContext.Session.SetString("Username", NewLogin);
             }
 
-            Username = HttpContext.Session.GetString("Username");
-            return Page();
+            // Передаем сообщение как параметр
+            return RedirectToPage(new { message = "login_changed" });
         }
 
         public async Task<IActionResult> OnPostChangePasswordAsync()
         {
-            var currentUsername = HttpContext.Session.GetString("Username");
-            if (string.IsNullOrEmpty(currentUsername)) return RedirectToPage("/Authentication");
+            var username = HttpContext.Session.GetString("Username");
+            if (string.IsNullOrEmpty(username)) return RedirectToPage("/Authentication");
 
-            var user = await _context.Accounts.FirstOrDefaultAsync(u => u.Username == currentUsername);
+            var user = await _context.Account.FirstOrDefaultAsync(a => a.Username == username);
             if (user != null && !string.IsNullOrWhiteSpace(NewPassword))
             {
-                user.Password = _passwordHasher.HashPassword(user, NewPassword);
+                user.PasswordHash = _passwordHasher.HashPassword(user, NewPassword);
                 await _context.SaveChangesAsync();
-
-                Message = "Пароль успешно изменён!";
             }
 
-            Username = HttpContext.Session.GetString("Username");
-            return Page();
+            // Передаем сообщение как параметр
+            return RedirectToPage(new { message = "password_changed" });
         }
+
+        public async Task<IActionResult> OnPostDeletePreferencesAsync()
+        {
+            var username = HttpContext.Session.GetString("Username");
+            if (string.IsNullOrEmpty(username))
+                return RedirectToPage("/Authentication");
+
+            var user = await _context.Account
+                .Include(a => a.AccountGenres)
+                .Include(a => a.AccountAuthors)
+                .Include(a => a.AccountCountries)
+                .FirstOrDefaultAsync(a => a.Username == username);
+
+            if (user != null)
+            {
+                // Удаляем связи из таблиц
+                if (user.AccountGenres?.Any() == true)
+                    _context.GroupAccountGenre.RemoveRange(user.AccountGenres);
+
+                if (user.AccountAuthors?.Any() == true)
+                    _context.GroupAccountAuthor.RemoveRange(user.AccountAuthors);
+
+                if (user.AccountCountries?.Any() == true)
+                    _context.GroupAccountCountry.RemoveRange(user.AccountCountries);
+
+                // Обнуляем дополнительные поля, если есть
+                user.TimePeriod = null;
+                user.MinPages = null;
+                user.MaxPages = null;
+
+                await _context.SaveChangesAsync();
+            }
+
+            // Перенаправляем с сообщением
+            return RedirectToPage(new { message = "preferences_deleted" });
+        }
+
+
 
         public IActionResult OnPostLogout()
         {
-            HttpContext.Session.Clear(); 
+            HttpContext.Session.Clear();
             return RedirectToPage("/Authentication");
         }
-
-
     }
 }
